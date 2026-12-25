@@ -44,10 +44,17 @@ The question for every action on files: **can something disappear here that the 
 - **A write that breaks off**: no space left, a read error halfway. Is the old file whole if the new one was not finished?
 - **Another drive, a USB stick, a network folder, read-only, an archive, a server**: there is no Recycle Bin there, or the code takes another path.
 - **A file changed after the action**: copy it, edit the copy, undo. Were you asked?
+- **A stale list**: the program has found or compared something, then you change, rename or delete a file, and only after that press "delete" or "replace". (The search for duplicates erased a file with its new contents, and even the last copy; synchronization acted on an old comparison.)
+- **A file against a folder of the same name**, both ways round. (The copy failed, and undo removed a folder that was not its own.)
+- **Links to files and folders**: copy, move, delete. What they point to must stay whole every time.
+- **No Recycle Bin** (a USB stick, a network folder): is it said **before** the answer? Does Enter, pressed out of habit after Delete, erase something for good?
+- **Undo after something that cannot be undone**: it has to say so, not silently take up an older action.
 - **Damaged settings**: one unknown value, and a file cut in half. Is the rest kept, and is it said?
 - **Bulk and automatic actions**: synchronization, batch rename, scripts, the built-in examples. One file is selected — did it take them all?
 
-Found one bug? **Look for the same one wherever the action is similar.** (Replacing lost the old file when copying; after the fix, the same was found in extracting archives and in downloads from a server.)
+Found one bug? **Look for the same one wherever the action is similar.** (Replacing lost the old file when copying; after the fix, the same was found in extracting archives and in downloads from a server. The stale list was there both in duplicates and in synchronization.)
+
+What cannot be repeated for real, do safely: for a file in use, open it in another program without sharing; for a write that breaks off, lock a part of a small source file.
 
 ## 4. All the ways and all the states
 
@@ -84,6 +91,11 @@ Do not deny something rare (a flicker, a failure once in twenty times) after two
 - Repeat a strange failure on its own first: your script may be to blame (a second click on a selected name starts renaming, and Ctrl+Z goes into the text field). But do not call it "a coincidence" or "the load" until you have proved it.
 - Take back a mistaken finding openly, with its number.
 
+### Faster, but not worse
+
+- Run independent checks in parallel, in several copies of the program: each with its own program folder, settings, log and test files. Two to four copies; big files in one of them only. (One queue, case after case, took over an hour; the next one, split between three copies, about twenty minutes.)
+- Whatever runs beside it slows the program down: repeat a strange failure from a parallel run on its own.
+
 ## 7. A finding
 
 One entry, one bug. The number is permanent: if you renumber, the developer will fix one thing and ask you to check another.
@@ -104,6 +116,7 @@ Report data loss **at once**, without waiting for the end. Send the rest togethe
 - First make sure that the build is the new one (section 1).
 - Repeat the same steps, then the neighbouring ones: another button, another way, another kind of file. A fix often closes one case out of three.
 - Check that what worked beside it has not broken.
+- Has the build changed in the middle of the check? Ask what exactly has changed in it. Go through that and its neighbours again and count the rest from the build before, but write down what was checked on which.
 
 ## 9. The verdict
 
@@ -113,4 +126,4 @@ Begin with one line, and put everything else below it:
 
 **Right beside it, not at the bottom, name the unchecked places where data could still be lost.** (The verdict "no data loss" stood at the top and "no space left" at the bottom, among the unchecked things, and that is exactly where the loss was.)
 
-Then, briefly: what was checked, what has been fixed, new findings by weight, **what was not checked and why**, what is left behind you. While checks are still running, give no verdict: say so. Write down everything you have not checked, with the reason; check the places where data can be lost first.
+Then, briefly: what was checked, what has been fixed, new findings by weight, **what was not checked and why**, what is left behind you. While checks are still running, give no verdict: say so. Write down everything you have not checked, with the reason. **But if data can be lost there and it can be checked, check it before the verdict instead of listing it as "not checked".** (Twice the list of unchecked things named the very place where a loss was found later.) If a loss turns up after the verdict, take the verdict back at once.
