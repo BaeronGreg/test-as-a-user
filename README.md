@@ -1,12 +1,20 @@
 # Test as a user
 
-A skill for [Claude Code](https://claude.com/claude-code) that tests a program the way an ordinary person uses it. It hunts for data loss first, looks at every window with its own eyes, proves each finding, and says honestly what it has not checked.
+A skill for [Claude Code](https://claude.com/claude-code) with two roles. The **tester** uses a program the way an ordinary person does and never sees the code. The **reviewer** only reads the code. Both hunt for data loss first, prove each finding, and say honestly what they have not checked.
 
 ![Three files before, and the same folder after an undo: the program said "Undone", but the old 2.txt is gone](images/before-after.svg)
 
 It is plain text: no code, no dependencies, nothing to run.
 
 **[English](skills/test-as-a-user/SKILL.md)** · **[Українською](skills/testuvannia-ochyma-korystuvacha/SKILL.md)**
+
+| | Tester | Reviewer |
+|---|---|---|
+| Looks at | the running program | the changes in the code |
+| Good at | other drives, unusual actions, confusing windows | queues, swallowed errors, things that need bad luck |
+| File | [tester.md](skills/test-as-a-user/tester.md) | [reviewer.md](skills/test-as-a-user/reviewer.md) |
+
+Each session reads only the file of its role, so the tester stays blind to the code.
 
 ## Where the rules come from
 
@@ -22,7 +30,7 @@ They were written down while testing [Teka](https://github.com/BaeronGreg/teka),
 
 The skill also keeps the tester's own mistakes: testing the old build, a script that clicked beside the button, a “sparse” file that filled the drive.
 
-## What it does
+## What the tester does
 
 - **No harm.** It works only in its own test folder, never fills the drive, and closes everything behind itself.
 - **Data loss first.** Every button of every question, undo after every action, files in use, stops in the middle, other drives, lists that have gone stale.
@@ -39,15 +47,17 @@ The skill also keeps the tester's own mistakes: testing the old build, a script 
 
 Read the file before you install it, as you should with any skill.
 
-It works best in a session of its own, apart from the one that writes the code: the tester then judges the program and not the intentions behind it. A third session that only reads the changes is worth having too: in Teka it found four ways to lose files that the tester and the automatic tests had missed. Give it a folder with test files and a way to click and take screenshots.
+Ask for the other role in the same way: *“Review the changes before the release, look for ways to lose data.”*
+
+Give each role a session of its own, apart from the one that writes the code: it then judges the program and not the intentions behind it. The two do not replace each other. In Teka the reviewer found four ways to lose files that the tester and the automatic tests had missed, and the tester found a loss that the author had thought harmless. Give it a folder with test files and a way to click and take screenshots.
 
 ## Українською
 
-Скіл для Claude Code, який перевіряє програму так, як нею користується звичайна людина: спершу шукає втрату даних, дивиться на кожне вікно очима, доводить знахідки й чесно каже, чого не перевірив. Це лише текст, без коду.
+Скіл для Claude Code з двома ролями. Тестувальник користується програмою як звичайна людина й коду не бачить, рецензент лише читає код. Обидва спершу шукають втрату даних, доводять знахідки й чесно кажуть, чого не перевірили. Це лише текст, без коду.
 
 Правила записано під час перевірки файлового менеджера [Teka](https://github.com/BaeronGreg/teka). На картинці справжня знахідка: програма написала «Скасовано», а старого файлу вже не було ні в теці, ні в Кошику. Траплялося це лише після кнопки «Повторити».
 
-Щоб встановити, скопіюйте теку `skills/testuvannia-ochyma-korystuvacha` у `%USERPROFILE%\.claude\skills\` і відкрийте новий чат. Найкраще працює в окремому чаті, не в тому, де пишеться код.
+Щоб встановити, скопіюйте теку `skills/testuvannia-ochyma-korystuvacha` у `%USERPROFILE%\.claude\skills\` і відкрийте новий чат. Кожній ролі дайте окремий чат, не той, де пишеться код.
 
 ## License
 
