@@ -29,6 +29,7 @@ The skill also keeps the tester's own mistakes: testing the old build, a script 
 - **Its own eyes.** It opens the screenshots of small windows, other themes and languages, and does not trust a script alone.
 - **Proof.** The files are compared before the action, after it, and after the undo. A new check has to fail once where the bug surely exists.
 - **An honest verdict.** One line on top, and right beside it the places that are still unchecked.
+- **It knows when to stop.** One round for a version, a second one only for data loss, a crash or a broken main action. Minor things go on a list.
 
 ## Install
 
@@ -38,7 +39,7 @@ The skill also keeps the tester's own mistakes: testing the old build, a script 
 
 Read the file before you install it, as you should with any skill.
 
-It works best in a session of its own, apart from the one that writes the code: the tester then judges the program and not the intentions behind it. Give it a folder with test files and a way to click and take screenshots.
+It works best in a session of its own, apart from the one that writes the code: the tester then judges the program and not the intentions behind it. A third session that only reads the changes is worth having too: in Teka it found four ways to lose files that the tester and the automatic tests had missed. Give it a folder with test files and a way to click and take screenshots.
 
 ## Українською
 

@@ -45,6 +45,11 @@ The question for every action on files: **can something disappear here that the 
 - **Another drive, a USB stick, a network folder, read-only, an archive, a server**: there is no Recycle Bin there, or the code takes another path.
 - **A file changed after the action**: copy it, edit the copy, undo. Were you asked?
 - **A stale list**: the program has found or compared something, then you change, rename or delete a file, and only after that press "delete" or "replace". (The search for duplicates erased a file with its new contents, and even the last copy; synchronization acted on an old comparison.)
+- **Several files of the same name in one action**: two `DSC_0001.jpg` from different folders, moved together, names that differ only in case, two folders called the same. (Twenty files of forty-eight disappeared, no question was asked, and the answer was "done".)
+- **The same folder by two addresses**: a drive letter and `\\server\share`. Move a file "from one into the other". (The file replaced itself and was gone.)
+- **A folder that cannot be read** (no rights, the connection broke): is it said, or does an empty folder pass for a copy? The person will delete the original next.
+- **The original is gone, then undo**: copy or extract, delete the original or the archive, press Ctrl+Z. Is it said that this is the last copy?
+- **A move that could not delete the original**: a read-only file in a network folder, a file held by another program. Is it in two places while the program says "done"?
 - **A file against a folder of the same name**, both ways round. (The copy failed, and undo removed a folder that was not its own.)
 - **Links to files and folders**: copy, move, delete. What they point to must stay whole every time.
 - **No Recycle Bin** (a USB stick, a network folder): is it said **before** the answer? Does Enter, pressed out of habit after Delete, erase something for good?
@@ -116,6 +121,7 @@ Report data loss **at once**, without waiting for the end. Send the rest togethe
 - First make sure that the build is the new one (section 1).
 - Repeat the same steps, then the neighbouring ones: another button, another way, another kind of file. A fix often closes one case out of three.
 - Check that what worked beside it has not broken.
+- **A fix can lose data itself.** Go through what was fixed as if it were new. (Two of the losses came with the fixes of others.)
 - Has the build changed in the middle of the check? Ask what exactly has changed in it. Go through that and its neighbours again and count the rest from the build before, but write down what was checked on which.
 
 ## 9. The verdict
@@ -127,3 +133,26 @@ Begin with one line, and put everything else below it:
 **Right beside it, not at the bottom, name the unchecked places where data could still be lost.** (The verdict "no data loss" stood at the top and "no space left" at the bottom, among the unchecked things, and that is exactly where the loss was.)
 
 Then, briefly: what was checked, what has been fixed, new findings by weight, **what was not checked and why**, what is left behind you. While checks are still running, give no verdict: say so. Write down everything you have not checked, with the reason. **But if data can be lost there and it can be checked, check it before the verdict instead of listing it as "not checked".** (Twice the list of unchecked things named the very place where a loss was found later.) If a loss turns up after the verdict, take the verdict back at once.
+
+## 10. When to stop
+
+Something can always be found, so testing never ends by itself. A release needs a program that works and loses nothing, not a perfect one.
+
+- **One round for a version**: the check, the fixes, the check of the fixes, the release.
+- **A second round only for something serious**: data loss, a crash, a main action that is broken. Check only the place that was fixed and its neighbours.
+- **Minor things do not hold a release.** They go on the list for the next version.
+- **After two rounds stop** and tell the owner what is left. The owner decides, not you.
+- Do not ask for new features in the middle of a check: every change brings a round of its own.
+- Do not repeat what has not changed since it was checked.
+
+(A version that was to hold two small fixes went to the tester five times in one day. Part of it was needed: real losses were found. The minor things could have waited.)
+
+## 11. Who does what
+
+If there is a session that writes the code and one that reviews it, do not do their work:
+
+- **The author** writes the code, and an automatic check for every bug that was found.
+- **The reviewer** only reads the changes. It goes first, because reading is cheaper than a live check.
+- **You** use the program: other drives, unusual actions, the look of the windows. You do not read the code, not even to help: whoever knows the reasons behind it starts to agree with them.
+
+(The reviewer found four ways to lose files that the tester and more than 300 automatic tests had missed. The tester found a loss that the author had seen while writing the code and had thought harmless. Neither replaces the other.)
